@@ -253,7 +253,7 @@ export function BoardPage({ characterId, onOpenCharacter }: { characterId: strin
         <button type="button" className={button} style={solid} onClick={showAll}>Показать всё</button>
       </div>
 
-      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, maxHeight: '60%', overflowY: 'auto', padding: 8 }}>
+      <div className="board-bottom-controls" style={{ position: 'absolute', left: 0, right: 0, bottom: 'max(76px, calc(env(safe-area-inset-bottom, 0px) + 76px))', maxHeight: '60%', overflowY: 'auto', padding: 8 }}>
         {linking && <p className={button} style={solid}>Нажмите на вторую карточку.</p>}
         {linkId && selectedLink && (
           <div className="rounded-2xl p-3" style={{ ...solid, display: 'grid', gap: 9, maxWidth: 520, margin: '0 auto 8px' }}>

@@ -41,10 +41,13 @@ export function SettingPage({ settingId, onNavigateToCharacter, onNavigateToSett
       <header className="overflow-hidden rounded-2xl mb-3" style={{ background: world.panel, border: `1px solid ${world.border}` }}>
         {setting.cover && <img src={setting.cover} alt="" className="h-36 w-full object-cover" />}
         <div className="p-4">
-          <div className="flex items-center gap-3">
-            <span className="text-3xl">{setting.icon}</span>
-            <h1 className="flex-1 min-w-0 break-words text-xl font-bold" style={{ color: world.primary }}>{setting.name}</h1>
-            <div className="flex flex-wrap gap-2"><button type="button" className="rounded-lg px-3 py-2 text-xs" style={button} onClick={() => onNavigateToDocuments()}>▤ Документы</button><button type="button" className="rounded-lg px-3 py-2 text-xs" style={button} onClick={() => onNavigateToSettingTheme(settingId)}>⚙️ Настроить мир</button></div>
+          <div className="setting-heading-row">
+            <span className="text-3xl shrink-0">{setting.icon}</span>
+            <h1 className="min-w-0 text-xl font-bold" style={{ color: world.primary }}>{setting.name}</h1>
+          </div>
+          <div className="setting-heading-actions">
+            <button type="button" className="rounded-lg px-3 py-2 text-xs" style={button} onClick={() => onNavigateToDocuments()}>▤ Документы</button>
+            <button type="button" className="rounded-lg px-3 py-2 text-xs" style={button} onClick={() => onNavigateToSettingTheme(settingId)}>⚙️ Настроить мир</button>
           </div>
           {setting.description && <p className="mt-2 text-sm whitespace-pre-wrap" style={{ color: world.muted }}>{setting.description}</p>}
         </div>
