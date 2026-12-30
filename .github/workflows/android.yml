@@ -1,4 +1,3 @@
-
 name: Сборка APK
 
 on:
@@ -29,8 +28,8 @@ jobs:
       - name: Установка зависимостей проекта
         run: npm ci
 
-      - name: Установка совместимых версий Capacitor
-        run: npm install --no-save --legacy-peer-deps @capacitor/core@7.4.3 @capacitor/cli@7.4.3 @capacitor/android@7.4.3
+      - name: Установка Capacitor и генератора Android-изображений
+        run: npm install --no-save --legacy-peer-deps @capacitor/core@7.4.3 @capacitor/cli@7.4.3 @capacitor/android@7.4.3 @capacitor/assets@4.0.0
 
       - name: Сборка веб-приложения
         run: npm run build
@@ -40,6 +39,9 @@ jobs:
 
       - name: Синхронизация Android-проекта
         run: npx cap sync android
+
+      - name: Создание иконки и заставки Android
+        run: npx @capacitor/assets generate --android --assetPath . --iconBackgroundColor '#0f0f23' --splashBackgroundColor '#0f0f23'
 
       - name: Сборка APK
         working-directory: android
