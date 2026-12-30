@@ -76,17 +76,18 @@ export default function App() {
     window.history.back();
   };
 
-  // Системная кнопка «назад» на телефоне: сначала закрывает карточку или меню, потом листает экраны.
+  // Держим внутренний history-entry приложения: системная кнопка Back
+  // возвращает на предыдущий экран, но не выгружает приложение на домашнем экране.
   useEffect(() => {
+    window.history.pushState({ characterArchive: true }, '');
     const onBack = () => {
       const card = document.querySelector('.cc-overlay');
-      if (card || useStore.getState().sidebarOpen) {
-        window.history.pushState(null, '');
-        if (card) window.dispatchEvent(new Event('close-card'));
-        else setSidebarOpen(false);
-        return;
-      }
-      pop();
+      if (card) window.dispatchEvent(new Event('close-card'));
+      else if (useStore.getState().sidebarOpen) setSidebarOpen(false);
+      else pop();
+      // После обработки Back создаём новый внутренний entry, чтобы следующий
+      // системный Back снова попал в приложение, а не закрыл WebView.
+      window.history.pushState({ characterArchive: true }, '');
     };
     window.addEventListener('popstate', onBack);
     return () => window.removeEventListener('popstate', onBack);
