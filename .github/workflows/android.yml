@@ -40,8 +40,8 @@ jobs:
       - name: Синхронизация Android-проекта
         run: npx cap sync android
 
-      - name: Создание иконки и заставки Android
-        run: npx @capacitor/assets generate --android --assetPath . --iconBackgroundColor '#0f0f23' --splashBackgroundColor '#0f0f23'
+      - name: Генерация иконки и заставки Android
+        run: npx @capacitor/assets generate --android --assetPath assets --iconBackgroundColor '#0f0f23' --splashBackgroundColor '#0f0f23'
 
       - name: Сборка APK
         working-directory: android
